@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101040-A8BE-OEISA396803IteratedExponentialModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the formal power series with $A(0)=0$ satisfying\n$$\nA(x)=x\\exp\\bigl(A^{\\circ 3}(x)\\bigr),\\qquad A^{\\circ 3}(x)=A(A(A(x))).\n$$\nFor each positive integer $n$, write $a(n)=n!\\,[x^n]A(x)$. Prove that every $a(n)$ is a natural number and\n$$\na(n)\\equiv n\\pmod{3}\\qquad(n\\ge 1).\n$$\nThe residues therefore repeat $1,2,0$ from $n=1$.",
+          "title": "Hanna’s congruence modulo 3 for OEIS A396803",
+          "value": "The index determines the residue modulo 3 of every positive-degree EGF coefficient of this implicitly defined series."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足 $A(0)=0$ 及下式的形式幂级数。\n$$\nA(x)=x\\exp\\bigl(A^{\\circ 3}(x)\\bigr),\\qquad A^{\\circ 3}(x)=A(A(A(x))).\n$$\n对每个正整数 $n$，记 $a(n)=n!\\,[x^n]A(x)$。证明每个 $a(n)$ 都是自然数，且\n$$\na(n)\\equiv n\\pmod{3}\\qquad(n\\ge 1).\n$$\n因此从 $n=1$ 起，余数依次循环为 $1,2,0$。",
+          "title": "Hanna 的 OEIS A396803 系数模 3 猜想",
+          "value": "这个由复合迭代方程隐式定义的级数，其正次数指数生成函数系数模 3 的余数完全由下标决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396803, second COMMENTS (%C) conjecture, “Conjecture: a(n) == [1,2,0] repeating (mod 3) for n >= 1.” The opening FORMULA (%F) line and formula (1.b) specify the EGF and the third compositional iterate.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the congruence in OEIS A396803. At commit 1161e97e2525bf5f234321685d4420c8c52f30a4, TrureTuring proves it in D5.S1.Recurrence.Residue.IterateExponentialModThree.result. The declarations A_equation, fixed_unique and eCoeff_encode identify its natural sequence with the coefficients of the unique normalized formal series.",
+        "revision": "49a146ff764cea6aa949dd1a6b7b6ff90e1d3421",
+        "sha256": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89"
+      },
+      "state": "preparing",
+      "target_digest": "308f08316c08321ee6556558d9126f94f13c748ae5eee1633a486c225ab739ec"
+    }
+  }
 }

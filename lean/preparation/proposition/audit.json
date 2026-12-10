@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero enters the normalization of the series. The indexed conclusion starts at degree one.",
+      "clause": "normalized-rational-series",
+      "conclusion": "The binder and the zero-constant premise specify which series must satisfy the coefficient conclusion.",
+      "definitions": "PowerSeries ℚ is the rational formal series ring and constantCoeff A extracts the coefficient of degree zero.",
+      "dependencies": "The premise refers to Mathlib formal power series over the rationals and their ordinary constant coefficient.",
+      "hypotheses": "The explicit zero constant comes from the source EGF, whose expansion begins at n = 1, and permits formal substitution.",
+      "nonvacuity": "At the pinned revision A_equation 3 certifies that AK 3 meets the zero-constant and defining-equation premises.",
+      "quantifiers": "Lean quantifies over every rational formal power series A and applies the following assertion to each A satisfying both premises.",
+      "scope_and_credit": "The normalization belongs to Hanna’s A396803 generating series in the opening FORMULA line at archived HTML line 243.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base iterate is the identity series X. Each of the three substitutions has zero constant term under the normalization.",
+      "clause": "third-compositional-fixed-point",
+      "conclusion": "The fixed-point equation identifies the series whose positive-degree coefficients occur in the conclusion.",
+      "definitions": "oeisA396803Iterate begins at X and substitutes the preceding iterate into A, yielding A(A(A(x))) at count three.",
+      "dependencies": "The target uses Mathlib substitution and formal exponential together with its finite recursion on the number of compositions.",
+      "hypotheses": "The second premise demands exact equality of formal series, with the factor X multiplying the substituted exponential.",
+      "nonvacuity": "A_equation 3 supplies the normalized fixed point. The same pinned module gives uniqueness through fixed_unique 3.",
+      "quantifiers": "The equation is required of the same arbitrary rational series A governed by the preceding zero-constant premise.",
+      "scope_and_credit": "Hanna specifies the composition convention at archived HTML line 243 and formula (1.b) at line 247 for the third iterate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at n = 1 is included and its factorial is one. No natural witness at n = 0 is required by this clause.",
+      "clause": "factorial-coefficient-naturalness",
+      "conclusion": "The equality in the rationals identifies the natural witness with the scaled coefficient, and the natural cast is injective.",
+      "definitions": "coeff n A is the ordinary coefficient of x to the n. Multiplication by the rational cast of n factorial extracts the EGF coefficient.",
+      "dependencies": "The factorial normalization and equality use rational arithmetic, the Mathlib coefficient operator, and the natural-number cast.",
+      "hypotheses": "The natural-number witness is a conclusion under the two series premises and the positive-index premise.",
+      "nonvacuity": "The pinned AK 3 is encoded from the natural sequence aK 3, whose value at n supplies the witness for the specified coefficient.",
+      "quantifiers": "For each natural index n of at least one, Lean requires a natural witness a for the scaled coefficient at that same index.",
+      "scope_and_credit": "Hanna gives the factorial convention at archived HTML line 243. The manuscript makes naturalness explicit for his integer sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three permitted indices have residues one, two, and zero respectively, so the starting phase is fixed by n = 1.",
+      "clause": "positive-index-congruence",
+      "conclusion": "Lean asserts the positive direction of Hanna’s conjecture, with congruence to the index for every permitted coefficient.",
+      "definitions": "Nat.ModEq 3 a n equates the remainders of a and n upon division by three, giving the ordered cycle 1, 2, 0 from index one.",
+      "dependencies": "The modulus and equality of natural remainders use Mathlib Nat.ModEq. The pinned TrureTuring result supplies the congruence for aK 3.",
+      "hypotheses": "The congruence uses the normalized fixed point and the positive-index premise, with no additional residue-class or size hypothesis.",
+      "nonvacuity": "The fixed normalized series exists by A_equation 3 and the theorem quantifies over the infinite range of positive natural indices.",
+      "quantifiers": "The conclusion is universal over all natural n with 1 ≤ n and concerns the same witness a as the scaled-coefficient equality.",
+      "scope_and_credit": "This is Hanna’s second COMMENTS conjecture at archived HTML line 202. The proof credit belongs to the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation includes j = 0 with term one. Zero constant of the inner series makes each positive-degree coefficient a finite calculation.",
+      "clause": "formal-exponential",
+      "conclusion": "Substitution into the rational formal exponential expresses exactly the exponential term in Hanna’s fixed-point equation.",
+      "definitions": "The exponential has coefficient 1 divided by j factorial in degree j. Substituting B gives the sum of the ordinary powers B to j divided by j factorial.",
+      "dependencies": "Mathlib PowerSeries.exp and PowerSeries.subst supply the formal exponential and substitution used over the rational numbers.",
+      "hypotheses": "The condition B(0) = 0 follows for the iterated inner series from the zero constant of A and of the identity series.",
+      "nonvacuity": "The specified B exists for each normalized A. The pinned AK 3 gives a series satisfying the full equation with this choice of B.",
+      "quantifiers": "The manuscript explains formal exponential for a general zero-constant B and the target uses precisely the instance B = A composed three times.",
+      "scope_and_credit": "The formal interpretation explains the exp notation in Hanna’s formula (1.b) and the coefficient convention in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd027fa6511a954a8ab4249536721075fe97e5ff4a2fb7ab47502e9f9f41de7e",
+  "repository": "lean4human/L4H-20261210-101040-A8BE-OEISA396803IteratedExponentialModThree",
+  "reviewer_operation": "site-review-2kKb4u7c_fWlKUukeIugrzxNM4BgjHF4eGMxR5yUNS4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second COMMENTS conjecture, the opening EGF convention, and formula (1.b) of Hanna’s A396803 fix the entire requested proposition. The frozen statement, assumptions and Lean target agree on the rational domain, zero constant, fixed-point equation, third composition, ordinary coefficient extraction and factorial scale, naturalness, and the congruence with phase starting at index one. The source’s separately stated parity conjecture has its own proposition and question number.",
+  "source_digest": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89",
+  "target_id": "proposition"
+}

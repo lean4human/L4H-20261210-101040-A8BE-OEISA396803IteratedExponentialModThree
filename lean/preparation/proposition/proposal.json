@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the formal power series with $A(0)=0$ satisfying",
+      "id": "normalized-rational-series",
+      "lean_fragment": "∀ A : PowerSeries ℚ, constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=x\\exp\\bigl(A^{\\circ 3}(x)\\bigr),\\qquad A^{\\circ 3}(x)=A(A(A(x))).\n$$",
+      "id": "third-compositional-fixed-point",
+      "lean_fragment": "A = X * (exp ℚ).subst (oeisA396803Iterate A 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $a(n)=n!\\,[x^n]A(x)$. Prove that every $a(n)$ is a natural number and",
+      "id": "factorial-coefficient-naturalness",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n        ∃ a : ℕ, (n.factorial : ℚ) * coeff n A = (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\equiv n\\pmod{3}\\qquad(n\\ge 1).\n$$\nThe residues therefore repeat $1,2,0$ from $n=1$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n        ∃ a : ℕ, (n.factorial : ℚ) * coeff n A = (a : ℚ) ∧ Nat.ModEq 3 a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a series $B$ with $B(0)=0$, use the formal exponential $\\exp(B)=\\sum_{j\\ge 0}B^j/j!$.",
+      "id": "formal-exponential",
+      "lean_fragment": "(exp ℚ).subst (oeisA396803Iterate A 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-49a146ff764cea6aa949dd1a6b7b6ff90e1d3421",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states naturalness and the congruence for every positive index. TrureTuring’s fixed-point identification connects the normalized series to its proved coefficient congruence.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396803. TrureTuring supplies the formal solution at the pinned revision.",
+      "motivation": "Hanna’s A396803 asks for the residue of each factorial-scaled coefficient of a series defined by a compositional fixed-point equation.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the formal power series with $A(0)=0$ satisfying\n$$\nA(x)=x\\exp\\bigl(A^{\\circ 3}(x)\\bigr),\\qquad A^{\\circ 3}(x)=A(A(A(x))).\n$$\nFor each positive integer $n$, write $a(n)=n!\\,[x^n]A(x)$. Prove that every $a(n)$ is a natural number and\n$$\na(n)\\equiv n\\pmod{3}\\qquad(n\\ge 1).\n$$\nThe residues therefore repeat $1,2,0$ from $n=1$.",
+      "title": "Hanna’s congruence modulo 3 for OEIS A396803"
+    },
+    "zh": {
+      "contribution": "形式目标将正下标上的自然数取值与模 3 同余写在同一命题中。固定版本的 TrureTuring 声明通过唯一性将原级数与已证明同余的系数数列对应。",
+      "credit": "Paul D. Hanna 在 OEIS A396803 提出猜想。固定提交中的 TrureTuring 声明给出形式化解答。",
+      "motivation": "Hanna 在 OEIS A396803 中询问由复合迭代方程定义的数列，其阶乘归一化系数是否按下标循环取模 3 余数。",
+      "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足 $A(0)=0$ 及下式的形式幂级数。\n$$\nA(x)=x\\exp\\bigl(A^{\\circ 3}(x)\\bigr),\\qquad A^{\\circ 3}(x)=A(A(A(x))).\n$$\n对每个正整数 $n$，记 $a(n)=n!\\,[x^n]A(x)$。证明每个 $a(n)$ 都是自然数，且\n$$\na(n)\\equiv n\\pmod{3}\\qquad(n\\ge 1).\n$$\n因此从 $n=1$ 起，余数依次循环为 $1,2,0$。",
+      "title": "Hanna 的 OEIS A396803 系数模 3 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101040-A8BE-OEISA396803IteratedExponentialModThree",
+  "review_scope": {
+    "boundary_cases": "The n ≥ 1 condition matches the source cutoff. The constant term is fixed at zero, and the residue cycle starts at one.",
+    "correspondence": {
+      "conclusion": "The target gives a natural witness equal to the factorial-scaled coefficient and congruent to the index modulo three.",
+      "correspondence": "The source expansion starts at degree one. Its third iterate is encoded by recursion from X, and its repeating residues from one are precisely the remainders of the index.",
+      "definitions": "The defining data are rational formal series, third compositional iteration, substitution into the formal exponential, and coefficients in factorial EGF normalization.",
+      "hypotheses": "The Lean antecedents require constant coefficient zero, the exact fixed-point equation, and a natural index at least one.",
+      "reviewer": "site-review-2kKb4u7c_fWlKUukeIugrzxNM4BgjHF4eGMxR5yUNS4",
+      "scope": "The target covers Hanna’s second A396803 conjecture. A396803’s parity conjecture and the different-iterate A396805 and A396806 clauses have separate source coordinates.",
+      "source_statement": "The requested conjecture is the second COMMENTS sentence of Hanna’s OEIS A396803. The opening FORMULA line and formula (1.b) provide its defining data."
+    },
+    "dependencies": "The target imports Mathlib Nat.ModEq, PowerSeries.Exp and PowerSeries.Substitution. The proof citation relies on the pinned normalized solution, uniqueness, coefficient identity and residue theorem.",
+    "domains": "The series and coefficient equality are over ℚ. The index and coefficient witness are natural numbers and the congruence uses natural remainders.",
+    "nonvacuity": "The pinned TrureTuring declaration A_equation 3 gives an actual zero-constant solution AK 3. Its uniqueness identifies the range of series quantified in the Lean target.",
+    "preparer": "site-publication-49a146ff764cea6aa949dd1a6b7b6ff90e1d3421",
+    "reviewer": "site-review-2kKb4u7c_fWlKUukeIugrzxNM4BgjHF4eGMxR5yUNS4",
+    "source_sha256": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89",
+    "target_digest": "308f08316c08321ee6556558d9126f94f13c748ae5eee1633a486c225ab739ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396803, second COMMENTS (%C) conjecture, “Conjecture: a(n) == [1,2,0] repeating (mod 3) for n >= 1.” The opening FORMULA (%F) line and formula (1.b) specify the EGF and the third compositional iterate.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the congruence in OEIS A396803. At commit 1161e97e2525bf5f234321685d4420c8c52f30a4, TrureTuring proves it in D5.S1.Recurrence.Residue.IterateExponentialModThree.result. The declarations A_equation, fixed_unique and eCoeff_encode identify its natural sequence with the coefficients of the unique normalized formal series.",
+    "revision": "49a146ff764cea6aa949dd1a6b7b6ff90e1d3421",
+    "sha256": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89"
+  },
+  "source_digest": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89",
+  "sources": {
+    "README.md": {
+      "sha256": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.ModEq\nimport Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Compositional iterates of a formal series, starting with the identity series. -/\nnoncomputable def oeisA396803Iterate (A : PowerSeries ℚ) : ℕ → PowerSeries ℚ\n  | 0 => X\n  | k + 1 => A.subst (oeisA396803Iterate A k)\n\n/-- The factorial-scaled coefficients of the fixed point follow the index modulo three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, constantCoeff A = 0 →\n    A = X * (exp ℚ).subst (oeisA396803Iterate A 3) →\n      ∀ n : ℕ, 1 ≤ n →\n        ∃ a : ℕ, (n.factorial : ℚ) * coeff n A = (a : ℚ) ∧ Nat.ModEq 3 a n\n",
+    "state": "preparing",
+    "target_digest": "308f08316c08321ee6556558d9126f94f13c748ae5eee1633a486c225ab739ec"
+  },
+  "target_id": "proposition"
+}

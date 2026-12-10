@@ -24,6 +24,30 @@
           "value": "这个由复合迭代方程隐式定义的级数，其正次数指数生成函数系数模 3 的余数完全由下标决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The n ≥ 1 condition matches the source cutoff. The constant term is fixed at zero, and the residue cycle starts at one.",
+        "correspondence": {
+          "conclusion": "The target gives a natural witness equal to the factorial-scaled coefficient and congruent to the index modulo three.",
+          "correspondence": "The source expansion starts at degree one. Its third iterate is encoded by recursion from X, and its repeating residues from one are precisely the remainders of the index.",
+          "definitions": "The defining data are rational formal series, third compositional iteration, substitution into the formal exponential, and coefficients in factorial EGF normalization.",
+          "hypotheses": "The Lean antecedents require constant coefficient zero, the exact fixed-point equation, and a natural index at least one.",
+          "reviewer": "site-review-2kKb4u7c_fWlKUukeIugrzxNM4BgjHF4eGMxR5yUNS4",
+          "scope": "The target covers Hanna’s second A396803 conjecture. A396803’s parity conjecture and the different-iterate A396805 and A396806 clauses have separate source coordinates.",
+          "source_statement": "The requested conjecture is the second COMMENTS sentence of Hanna’s OEIS A396803. The opening FORMULA line and formula (1.b) provide its defining data."
+        },
+        "dependencies": "The target imports Mathlib Nat.ModEq, PowerSeries.Exp and PowerSeries.Substitution. The proof citation relies on the pinned normalized solution, uniqueness, coefficient identity and residue theorem.",
+        "domains": "The series and coefficient equality are over ℚ. The index and coefficient witness are natural numbers and the congruence uses natural remainders.",
+        "evidence": {
+          "audit_sha256": "af5016a54073fdf8cd5bc79674b0363683b1f41ee67dd61f097c7f0cf21ab734",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd027fa6511a954a8ab4249536721075fe97e5ff4a2fb7ab47502e9f9f41de7e"
+        },
+        "nonvacuity": "The pinned TrureTuring declaration A_equation 3 gives an actual zero-constant solution AK 3. Its uniqueness identifies the range of series quantified in the Lean target.",
+        "preparer": "site-publication-49a146ff764cea6aa949dd1a6b7b6ff90e1d3421",
+        "reviewer": "site-review-2kKb4u7c_fWlKUukeIugrzxNM4BgjHF4eGMxR5yUNS4",
+        "source_sha256": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89",
+        "target_digest": "308f08316c08321ee6556558d9126f94f13c748ae5eee1633a486c225ab739ec"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "49a146ff764cea6aa949dd1a6b7b6ff90e1d3421",
         "sha256": "44482cd6763b24fc95da78d8d0712cb07e3dd0ad6237c7da4557bde555172d89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "308f08316c08321ee6556558d9126f94f13c748ae5eee1633a486c225ab739ec"
     }
   }
